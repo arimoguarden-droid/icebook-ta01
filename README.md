@@ -18,9 +18,7 @@
 |---|---|
 | `dossier-v2.5.md` | **исходник досье** — Markdown, править нужно здесь |
 | `img/` | картинки к досье |
-| `docs/index.html` | собранная HTML-версия (самодостаточная, картинки внутри) |
-| `docs/report.pdf` | то же для печати |
-| `tools/build.py`, `tools/style.css` | сборщик HTML/PDF и стили |
+| `tools/build.py`, `tools/style.css` | сборщик HTML/PDF и стили (HTML и PDF собираются автоматически, см. ниже) |
 | `CHANGELOG.md` | история редакций и список правок |
 | `audit-v1.5.md`, `audit-v1.6.md`, `audit-v2.4.md` | разборы независимых аудитов, из которых выросли редакции |
 | `HX370_890M_LPDDR5X_4PDA.md` | выжимка по темам форума 4PDA (реестр постов, факты, замеры) |
@@ -56,9 +54,11 @@
 git clone https://github.com/arimoguarden-droid/icebook-ta01.git
 cd icebook-ta01
 # правки...
-python3 tools/build.py            # пересобрать docs/index.html и docs/report.pdf
 git commit -am "что исправлено"
+git push
 ```
+
+Пересобирать HTML/PDF вручную не обязательно: это сделает GitHub сам (см. «Сборка»).
 
 ### Правила (короткие)
 
@@ -72,10 +72,15 @@ git commit -am "что исправлено"
 
 ## Сборка
 
-Нужны Python 3 с библиотекой `markdown` и (для PDF) Google Chrome / Chromium:
+**Автоматически.** Каждый push в `main` запускает GitHub Actions (`.github/workflows/pages.yml`):
+он собирает `docs/index.html` и `docs/report.pdf` из `dossier-v*.md` и выкладывает их на
+GitHub Pages. Принял Pull Request — через минуту сайт уже новый; ничего нажимать не нужно.
+Папка `docs/` в репозитории не хранится — это результат сборки.
+
+**Локально** (посмотреть результат до пуша) — нужны Python 3 с библиотекой `markdown` и Chrome/Chromium:
 
 ```bash
-python3 tools/build.py            # docs/index.html + docs/report.pdf
+python3 tools/build.py            # соберёт docs/index.html и docs/report.pdf
 python3 tools/build.py --no-pdf   # только HTML
 ```
 
