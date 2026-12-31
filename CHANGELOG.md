@@ -1,13 +1,24 @@
 # ICEBOOK TA01 — история редакций
 
-Журнал правок досье. Документ — `report-v4.6.html` / `report-v4.6.pdf`.
-Предыдущие редакции: `report-v4.5.*`, `report-v4.4.*`, `report-v4.3.*`, `report-v4.2.*`, `report-v4.1.*`, `report-v4.0.*`, `report-v3.0.*`, `report-v2.6.*`, `report-v2.5.*`, `report-v2.4.*`, `report-v2.3.*`, `report-v2.2.*`, `report-v2.1.*`, `report-v2.0.*`, `report-v1.7.*`; исходник 1.7 — `dossier-v1.7.md`.
+Журнал правок досье. Документ — `report-v4.7.html` / `report-v4.7.pdf`.
+Предыдущие редакции: `report-v4.6.*`, `report-v4.5.*`, `report-v4.4.*`, `report-v4.3.*`, `report-v4.2.*`, `report-v4.1.*`, `report-v4.0.*`, `report-v3.0.*`, `report-v2.6.*`, `report-v2.5.*`, `report-v2.4.*`, `report-v2.3.*`, `report-v2.2.*`, `report-v2.1.*`, `report-v2.0.*`, `report-v1.7.*`; исходник 1.7 — `dossier-v1.7.md`.
 
 Правило: каждая редакция фиксирует, **что было неверно** и **чем это подтверждено**.
 Непроверенное сюда не попадает — оно идёт в раздел «Что осталось непроверенным» досье.
 
 
 ---
+
+## 4.6 → 4.7 (31.12.2026) — Linux: накопители и слоты M.2
+
+| Что | Было в 4.6 | Стало в 4.7 |
+|---|---|---|
+| §2.4 — паспорт SSD | TWSC: «PCIe 4.0 x4 (8,0 GT/s)» | TWSC — **PCIe 3.0 ×4** (8 GT/s ×4, `lspci`, контроллер MAP1202); + слот 2: **Kingston SKC3000S1024G** (KC3000, PCIe 4.0 ×4, FW EIFK31.6), SMART обоих |
+| §2.4 — новая подсекция «Накопители в Linux» | — | `lspci` LnkSta обоих дисков; замеры `bench.c` (O_DIRECT, 1 GiB, 3 прохода): Kingston 7190 / 6101 МБ/с, TWSC 3334 / 2543 МБ/с; сверка с Windows CDM |
+| §2.4 — итоговая таблица | строка CDM «✅ PCIe 4.0 x4» | «✅ TWSC — PCIe 3.0 ×4» + строка «Накопители, Linux» |
+| §2.2, §1.1, §13-open | TWSC — PCIe 4.0 x4 | 3.0 ×4; добавлен Kingston |
+| §6 — бюджет линий | «M.2 слот 2 / WLAN — 2», итого 13 | оба слота M.2 ×4 (измерено), WLAN отдельно; итого 15 из 16 |
+| §2.5 | Ubuntu 26.04: `lspci -vv`, … | Linux-часть: `lspci -vv` и скорость дисков сделаны; осталось `dmidecode`, `sensors`, `stress-ng`, Heaven OpenGL, memtest_vulkan, fio, MCIO |
 
 ## 4.5 → 4.6 (31.12.2026) — новые замеры 31.12
 

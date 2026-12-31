@@ -9,16 +9,25 @@
 Память тип;LPDDR5-8000 (Hynix H58G76BK8HX095);;маркировка чипов при вскрытии
 Память частота фактическая;8000;МТ/с;lshw / dmidecode
 Пропускная способность памяти;102.4;ГБ/с;6400 x 128 / 8
-M.2 слот 1 ширина линка;4;x;lspci -vv LnkSta
-M.2 слот 2 ширина линка;;x;lspci -vv LnkSta
+M.2 слот 1 ширина линка;4;x;lspci -vv LnkSta (TWSC, 8 GT/s x4)
+M.2 слот 2 ширина линка;4;x;lspci -vv LnkSta (Kingston KC3000, 16 GT/s x4)
 MCIO ширина линка;8;x;lspci -vv LnkSta
 MCIO поколение;4.0;GT/s;lspci -vv LnkSta
 SSD модель;TWSC TSC3AN1T0-F6Q10S;;nvme list
 SSD прошивка;GT02581f;;nvme list
-SSD поколение линка;8.0;GT/s;lspci -vv
+SSD поколение линка;3.0 (8.0 GT/s x4);PCIe;lspci -vv LnkSta (TWSC)
 SSD чтение;2395.73;МБ/с;CrystalDiskMark / fio
 SSD запись;2608.46;МБ/с;CrystalDiskMark / fio
 SSD температура под нагрузкой;41-42;C;smartctl
+SSD 2 модель;KINGSTON SKC3000S1024G;;nvme list
+SSD 2 прошивка;EIFK31.6;;nvme list
+SSD 2 поколение линка;4.0 (16 GT/s x4);PCIe;lspci -vv LnkSta (слот 2)
+SSD 2 чтение seq;7190;МБ/с;bench.c O_DIRECT SEQ1M Q8T1
+SSD 2 запись seq;6101;МБ/с;bench.c O_DIRECT SEQ1M Q8T1
+SSD (Linux) чтение seq;3334;МБ/с;bench.c O_DIRECT SEQ1M Q8T1 (TWSC)
+SSD (Linux) запись seq;2543;МБ/с;bench.c O_DIRECT SEQ1M Q8T1 (TWSC)
+SSD (Linux) RND4K Q32T1 чтение;1628 / 836;МБ/с;bench.c — Kingston / TWSC
+SSD (Linux) RND4K Q32T1 запись;1279 / 322;МБ/с;bench.c — Kingston / TWSC
 Wi-Fi модель;MediaTek MT7922 (Wi-Fi 6E);;lspci -nn
 LAN модель;2x Intel I226-V;;lspci -nn
 БП напряжение;19;В;шильдик
