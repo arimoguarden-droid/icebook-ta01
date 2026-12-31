@@ -3,24 +3,24 @@
 Объём;0.88;л;расчёт
 Вес нетто;;г;весы
 Модель платы;;;dmidecode -t baseboard
-Версия BIOS;;;dmidecode -t bios
+Версия BIOS;1.18 (18.11.2026);;dmidecode -t bios
 Серийный номер;;;наклейка
 Память распаяна;32;ГБ;спецификация
-Память тип;;;маркировка чипов при вскрытии
-Память частота фактическая;;МТ/с;lshw / dmidecode
+Память тип;LPDDR5-8000 (Hynix H58G76BK8HX095);;маркировка чипов при вскрытии
+Память частота фактическая;8000;МТ/с;lshw / dmidecode
 Пропускная способность памяти;102.4;ГБ/с;6400 x 128 / 8
-M.2 слот 1 ширина линка;;x;lspci -vv LnkSta
+M.2 слот 1 ширина линка;4;x;lspci -vv LnkSta
 M.2 слот 2 ширина линка;;x;lspci -vv LnkSta
-MCIO ширина линка;;x;lspci -vv LnkSta
-MCIO поколение;;GT/s;lspci -vv LnkSta
-SSD модель;;;nvme list
-SSD прошивка;;;nvme list
-SSD поколение линка;;GT/s;lspci -vv
-SSD чтение;;МБ/с;CrystalDiskMark / fio
-SSD запись;;МБ/с;CrystalDiskMark / fio
-SSD температура под нагрузкой;;C;smartctl
-Wi-Fi модель;;;lspci -nn
-LAN модель;;;lspci -nn
+MCIO ширина линка;8;x;lspci -vv LnkSta
+MCIO поколение;4.0;GT/s;lspci -vv LnkSta
+SSD модель;TWSC TSC3AN1T0-F6Q10S;;nvme list
+SSD прошивка;GT02581f;;nvme list
+SSD поколение линка;8.0;GT/s;lspci -vv
+SSD чтение;2395.73;МБ/с;CrystalDiskMark / fio
+SSD запись;2608.46;МБ/с;CrystalDiskMark / fio
+SSD температура под нагрузкой;41-42;C;smartctl
+Wi-Fi модель;MediaTek MT7922 (Wi-Fi 6E);;lspci -nn
+LAN модель;2x Intel I226-V;;lspci -nn
 БП напряжение;19;В;шильдик
 БП ток;6.32;А;шильдик
 БП мощность;120;Вт;шильдик
@@ -45,11 +45,11 @@ LAN модель;;;lspci -nn
 Поток: выход;;;дым-тест
 Потребление в простое;;Вт;ваттметр
 --- BASELINE: профиль Balance 54 Вт ---;;;
-Package power (PPT);;;Вт;HWiNFO / sensors
-Tctl на полке;;;C;sensors
-Время выхода на полку;;;мин;секундомер
-Обороты вентилятора;;;об/мин;HWiNFO / sensors
-Температура SSD;;;C;smartctl
+Package power (PPT);54.0;;Вт;HWiNFO / sensors
+Tctl на полке;73.3 (макс 77.4);;C;sensors
+Время выхода на полку;1.5;;мин;секундомер
+Обороты вентилятора;2459 (ЦП) / 1870 (нижний);;об/мин;HWiNFO / sensors
+Температура SSD;41-42;;C;smartctl
 Cinebench R23 multi;;;pts;Cinebench
 3DMark Time Spy;;;pts;3DMark
 llama.cpp tg128;;;tok/s;llama-bench
