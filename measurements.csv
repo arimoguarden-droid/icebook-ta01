@@ -72,3 +72,13 @@ Cinebench R23 multi;;;pts;
 llama.cpp tg128;;;tok/s;
 llama.cpp pp512;;;tok/s;
 Шум субъективно;;;1-5;
+--- LINUX BASELINE: Performance 60/80/65 (31.12.2026, TUXEDO OS 24.04.5) ---;;;
+stress-ng Tctl полка 60 Вт;79.6;C;sensors, 24 потока, 28 мин
+stress-ng Tctl макс (65 Вт);85.0;C;sensors
+stress-ng R;0.91;K/Вт;расчёт (79.6-25)/60, PPT 60.06 Вт
+llama-bench pp512;593.65;tok/s;llama.cpp b13852, Vulkan, 35B-A3B Q4_K_M 13.73 GiB, dpm=high
+llama-bench tg128;37.84;tok/s;то же
+memtest_vulkan Linux;PASS;1402 итерации;v0.5.0, 92/81.5 ГБ/с
+Heaven OpenGL Linux;79.41;FPS;1920x1080, radeonsi, 20694 кадра
+zensmu doctor;HEALTHY;;10 passed, 2 warn; SMU 11.93.22.0
+amd-ttm pages_limit;3802526;;14.51 GB, GTT 14.5 ГиБ

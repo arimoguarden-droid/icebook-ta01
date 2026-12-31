@@ -1,13 +1,26 @@
 # ICEBOOK TA01 — история редакций
 
-Журнал правок досье. Документ — `report-v4.7.html` / `report-v4.7.pdf`.
-Предыдущие редакции: `report-v4.6.*`, `report-v4.5.*`, `report-v4.4.*`, `report-v4.3.*`, `report-v4.2.*`, `report-v4.1.*`, `report-v4.0.*`, `report-v3.0.*`, `report-v2.6.*`, `report-v2.5.*`, `report-v2.4.*`, `report-v2.3.*`, `report-v2.2.*`, `report-v2.1.*`, `report-v2.0.*`, `report-v1.7.*`; исходник 1.7 — `dossier-v1.7.md`.
+Журнал правок досье. Документ — `report-v4.8.html` / `report-v4.8.pdf`.
+Предыдущие редакции: `report-v4.7.*`, `report-v4.6.*`, `report-v4.5.*`, `report-v4.4.*`, `report-v4.3.*`, `report-v4.2.*`, `report-v4.1.*`, `report-v4.0.*`, `report-v3.0.*`, `report-v2.6.*`, `report-v2.5.*`, `report-v2.4.*`, `report-v2.3.*`, `report-v2.2.*`, `report-v2.1.*`, `report-v2.0.*`, `report-v1.7.*`; исходник 1.7 — `dossier-v1.7.md`.
 
 Правило: каждая редакция фиксирует, **что было неверно** и **чем это подтверждено**.
 Непроверенное сюда не попадает — оно идёт в раздел «Что осталось непроверенным» досье.
 
 
 ---
+
+## 4.7 → 4.8 (31.12.2026) — Linux-baseline и уточнение слотов
+
+| Что | Было в 4.7 | Стало в 4.8 |
+|---|---|---|
+| Слоты | J100 — TWSC, второй слот — Kingston | **J100 (00:02.1) — Kingston** (16 GT/s ×4), **второй слот (00:03.2) — TWSC** (8 GT/s ×4); исправлено в §1.1, §2.2, §2.4, §6, §10.1 |
+| §2.4 — §10.1 Linux | только `lspci -vv` по M.2 | + дерево PCIe, `dmidecode -t slot` (J96/J98/J109/J100), `sensors` (k10temp Tctl, amdgpu PPT), WOL enabled, hwmon без вентиляторов |
+| §2.4 — stress-ng baseline | — | 24 потока, 28 мин, Performance: 65 Вт → 82,1 / макс 85,0; 60 Вт → **79,6 °C**, PPT 60,06, **R 0,91**; 0 ошибок |
+| §2.4 — LLM-baseline | — | llama.cpp b13852 Vulkan, 35B-A3B Q4_K_M (13,73 GiB), dpm=high: **pp512 593,65, tg128 37,84 tok/s** |
+| §2.4 — memtest_vulkan | только Windows | Linux v0.5.0: **PASS**, 1402 итерации, 92 / 81,5 ГБ/с |
+| §2.4 — Unigine Heaven | только DX11 39,88 FPS | Linux OpenGL: **79,41 FPS** (20 694 кадра, 260,6 с) |
+| §2.4 — zensmu / amd-ttm | — | zensmu 0.13.19 doctor HEALTHY (SMU 11.93.22.0, PM-таблица OK); amd-ttm 3 802 526 стр. (14,51 GB) |
+| §2.5, §13-open | открытые пункты | Linux-часть снята; ZenSMU, WOL, amd-ttm — уточнены |
 
 ## 4.6 → 4.7 (31.12.2026) — Linux: накопители и слоты M.2
 

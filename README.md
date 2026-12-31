@@ -7,9 +7,10 @@
 с процессором **Ryzen AI 9 HX 370**: спецификация с проверкой по первоисточникам, тепловой расчёт,
 программа охлаждения, разгон, локальные LLM, протокол измерений, смета и чек-лист приёмки.
 
-**Редакция 4.7 · 31.12.2026** · статус: машина получена 30.12.2026, собственные замеры внесены
-(§2.4, `measurements.csv`) — Windows 11, BIOS 1.18; Linux (TUXEDO OS): оба слота M.2 ×4, скорость
-обоих NVMe; далее Ubuntu 26.04, `dmidecode`, llama-bench, 3DMark (§2.5).
+**Редакция 4.8 · 31.12.2026** · статус: машина получена 30.12.2026, собственные замеры внесены
+(§2.4, `measurements.csv`) — Windows 11, BIOS 1.18; Linux (TUXEDO OS): baseline stress-ng 60 Вт /
+79,6 °C, llama-bench Vulkan 593,7 / 37,84 tok/s, memtest_vulkan PASS, Heaven OpenGL 79,41 FPS,
+zensmu doctor HEALTHY; далее Ubuntu 26.04, 3DMark, CO-свип (§2.5).
 
 ---
 
@@ -17,7 +18,7 @@
 
 | Файл | Что это |
 |---|---|
-| `dossier-v4.7.md` | **исходник досье** — Markdown, править нужно здесь |
+| `dossier-v4.8.md` | **исходник досье** — Markdown, править нужно здесь |
 | `img/` | картинки к досье |
 | `tools/build.py`, `tools/style.css` | сборщик HTML/PDF и стили (HTML и PDF собираются автоматически, см. ниже) |
 | `CHANGELOG.md` | история редакций и список правок |
@@ -40,7 +41,7 @@
 
 Можно править прямо на сайте GitHub:
 
-1. Откройте файл, который хотите поправить (обычно это [`dossier-v4.7.md`](dossier-v4.7.md)).
+1. Откройте файл, который хотите поправить (обычно это [`dossier-v4.8.md`](dossier-v4.8.md)).
 2. Нажмите **карандаш** (Edit this file) в правом верхнем углу.
 3. Внесите правку → **Commit changes…** → выберите «Create a new branch» → **Propose changes**.
 4. GitHub сам предложит создать Pull Request — нажмите **Create pull request**.
