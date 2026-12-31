@@ -2,7 +2,7 @@
 
 Спасибо, что хотите помочь! Краткий порядок:
 
-1. **Опечатка, мелкая правка** — откройте [`dossier-v4.1.md`](dossier-v4.1.md), нажмите карандаш
+1. **Опечатка, мелкая правка** — откройте [`dossier-v4.2.md`](dossier-v4.2.md), нажмите карандаш
    (Edit this file), поправьте и нажмите **Commit changes… → Create a new branch → Propose changes**.
    GitHub сам предложит Pull Request.
 2. **Идея, ошибка, вопрос** — откройте [Issue](https://github.com/arimoguarden-droid/icebook-ta01/issues):
@@ -28,7 +28,7 @@
 
 ## После правки
 
-Текст живёт в `dossier-v4.1.md`, из него собираются `docs/index.html` и `docs/report.pdf`:
+Текст живёт в `dossier-v4.2.md`, из него собираются `docs/index.html` и `docs/report.pdf`:
 
 ```bash
 python3 tools/build.py            # HTML + PDF
