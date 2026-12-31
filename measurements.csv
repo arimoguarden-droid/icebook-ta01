@@ -6,22 +6,22 @@
 Версия BIOS;1.18 (18.11.2026);;dmidecode -t bios
 Серийный номер;;;наклейка
 Память распаяна;32;ГБ;спецификация
-Память тип;LPDDR5-8000 (Hynix H58G76BK8HX095);;маркировка чипов при вскрытии
+Память тип;LPDDR5X-8000 (Hynix H58G76BK8HX095);;маркировка чипов при вскрытии
 Память частота фактическая;8000;МТ/с;lshw / dmidecode
-Пропускная способность памяти;102.4;ГБ/с;6400 x 128 / 8
-M.2 слот 1 ширина линка;4;x;lspci -vv LnkSta (TWSC, 8 GT/s x4)
-M.2 слот 2 ширина линка;4;x;lspci -vv LnkSta (Kingston KC3000, 16 GT/s x4)
-MCIO ширина линка;8;x;lspci -vv LnkSta
-MCIO поколение;4.0;GT/s;lspci -vv LnkSta
+Пропускная способность памяти;128;ГБ/с;8000 МТ/с × 128 бит / 8 (AIDA64: 92 823 МБ/с)
+M.2 слот 1 ширина линка;4;x;lspci -vv LnkSta — J100 (00:02.1), Kingston KC3000, 16 GT/s ×4
+M.2 слот 2 ширина линка;4;x;lspci -vv LnkSta — 00:03.2, TWSC, 8 GT/s ×4
+MCIO ширина линка;;x;не снято — слот пуст (J96 PCIe ×8 по SMBIOS)
+MCIO поколение;4.0;;по 4PDA — 4 линии; lspci: root-порты 00:01.1/00:01.2 ×16 пусты
 SSD модель;TWSC TSC3AN1T0-F6Q10S;;nvme list
 SSD прошивка;GT02581f;;nvme list
-SSD поколение линка;3.0 (8.0 GT/s x4);PCIe;lspci -vv LnkSta (TWSC)
+SSD поколение линка;3.0 (8.0 GT/s ×4);PCIe;lspci -vv LnkSta (TWSC, второй слот 00:03.2)
 SSD чтение;2395.73;МБ/с;CrystalDiskMark / fio
 SSD запись;2608.46;МБ/с;CrystalDiskMark / fio
 SSD температура под нагрузкой;41-42;C;smartctl
 SSD 2 модель;KINGSTON SKC3000S1024G;;nvme list
 SSD 2 прошивка;EIFK31.6;;nvme list
-SSD 2 поколение линка;4.0 (16 GT/s x4);PCIe;lspci -vv LnkSta (слот 2)
+SSD 2 поколение линка;4.0 (16 GT/s ×4);PCIe;lspci -vv LnkSta (слот J100)
 SSD 2 чтение seq;7190;МБ/с;bench.c O_DIRECT SEQ1M Q8T1
 SSD 2 запись seq;6101;МБ/с;bench.c O_DIRECT SEQ1M Q8T1
 SSD (Linux) чтение seq;3334;МБ/с;bench.c O_DIRECT SEQ1M Q8T1 (TWSC)
@@ -75,7 +75,8 @@ llama.cpp pp512;;;tok/s;
 --- LINUX BASELINE: Performance 60/80/65 (31.12.2026, TUXEDO OS 24.04.5) ---;;;
 stress-ng Tctl полка 60 Вт;79.6;C;sensors, 24 потока, 28 мин
 stress-ng Tctl макс (65 Вт);85.0;C;sensors
-stress-ng R;0.91;K/Вт;расчёт (79.6-25)/60, PPT 60.06 Вт
+stress-ng R;0.91;K/Вт;расчёт (79.6-25)/60, PPT 60.03 Вт
+stress-ng Tctl фаза 65 Вт;82.5;C;sensors, 17:11:04–17:22:44
 llama-bench pp512;593.65;tok/s;llama.cpp b13852, Vulkan, 35B-A3B Q4_K_M 13.73 GiB, dpm=high
 llama-bench tg128;37.84;tok/s;то же
 memtest_vulkan Linux;PASS;1402 итерации;v0.5.0, 92/81.5 ГБ/с
